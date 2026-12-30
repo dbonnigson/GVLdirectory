@@ -3,35 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Greenville Guide — Local Business Directory</title>
+<title>Greenville Guide: local business map | ZenFrog</title>
+<meta name="description" content="Greenville Guide, a map of local restaurants, fitness, recreation, services, shopping and arts in Greenville, SC. Made by ZenFrog LLC.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#F5F0E8;--cream-dark:#EDE6D5;--forest:#2D4A3E;--forest-light:#3D6354;--terra:#C4622D;--gold:#C9943A;--text-dark:#1A2520;--text-mid:#4A5550;--text-light:#7A8880;--white:#FFFFFF;--shadow-sm:0 2px 8px rgba(26,37,32,0.08);--shadow-md:0 4px 20px rgba(26,37,32,0.12);--shadow-lg:0 8px 40px rgba(26,37,32,0.18);--radius:12px;--transition:0.25s cubic-bezier(0.4,0,0.2,1)}
+:root{--cream:#F4F5F3;--cream-dark:#E3E8E3;--forest:#355E3B;--forest-light:#4A7A51;--terra:#355E3B;--gold:#C9943A;--mint:#A9C9AE;--ground:#0E110F;--text-dark:#0E110F;--text-mid:#3F4741;--text-light:#5F6A62;--white:#FFFFFF;--shadow-sm:0 2px 8px rgba(26,37,32,0.08);--shadow-md:0 4px 20px rgba(26,37,32,0.12);--shadow-lg:0 8px 40px rgba(26,37,32,0.18);--radius:12px;--transition:0.25s cubic-bezier(0.4,0,0.2,1)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text-dark);overflow:hidden}
-header{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--forest);display:flex;align-items:center;gap:20px;padding:0 24px;height:64px;box-shadow:0 2px 16px rgba(0,0,0,0.25)}
+html,body{height:100%;font-family:'Manrope',system-ui,sans-serif;background:var(--cream);color:var(--text-dark);overflow:hidden}
+header{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--ground);display:flex;align-items:center;gap:20px;padding:0 24px;height:64px;box-shadow:0 2px 16px rgba(0,0,0,0.25)}
 .logo{display:flex;align-items:baseline;gap:8px;text-decoration:none;flex-shrink:0}
-.logo-main{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--cream)}
-.logo-dot{color:var(--terra);font-size:26px;line-height:0;margin:0 -2px}
-.logo-sub{font-size:11px;font-weight:500;color:var(--gold);letter-spacing:2px;text-transform:uppercase}
+.logo-main{font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:700;color:var(--cream)}
+.logo-dot{color:var(--mint);font-size:26px;line-height:0;margin:0 -2px}
+.logo-sub{font-size:11px;font-weight:500;color:var(--mint);letter-spacing:2px;text-transform:uppercase}
 .search-bar{flex:1;max-width:480px;position:relative}
-.search-bar input{width:100%;padding:10px 18px 10px 44px;border-radius:100px;border:none;background:rgba(255,255,255,0.12);color:var(--white);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:background var(--transition)}
+.search-bar input{width:100%;padding:10px 18px 10px 44px;border-radius:100px;border:none;background:rgba(255,255,255,0.12);color:var(--white);font-family:'Manrope',system-ui,sans-serif;font-size:14px;outline:none;transition:background var(--transition)}
 .search-bar input::placeholder{color:rgba(255,255,255,0.5)}
 .search-bar input:focus{background:rgba(255,255,255,0.2)}
 .search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,0.5);font-size:16px;pointer-events:none}
 .header-actions{display:flex;align-items:center;gap:12px;margin-left:auto}
 .sort-toggle{display:flex;background:rgba(255,255,255,0.1);border-radius:100px;padding:3px;gap:2px}
-.sort-btn{padding:6px 14px;border-radius:100px;border:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all var(--transition);color:rgba(255,255,255,0.7);background:transparent;letter-spacing:0.3px}
-.sort-btn.active{background:var(--terra);color:var(--white);box-shadow:0 2px 8px rgba(196,98,45,0.4)}
+.sort-btn{padding:6px 14px;border-radius:100px;border:none;font-family:'Manrope',system-ui,sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all var(--transition);color:rgba(255,255,255,0.7);background:transparent;letter-spacing:0.3px}
+.sort-btn.active{background:var(--terra);color:var(--white);box-shadow:0 2px 8px rgba(53,94,59,0.45)}
 .app-layout{display:flex;height:100vh;padding-top:64px}
 .sidebar{width:400px;flex-shrink:0;background:var(--cream);display:flex;flex-direction:column;overflow:hidden;border-right:1px solid var(--cream-dark);box-shadow:2px 0 16px rgba(0,0,0,0.06);position:relative;z-index:100}
 .category-tabs{padding:16px 16px 0;background:var(--white);border-bottom:1px solid var(--cream-dark)}
 .category-tabs-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:14px;scrollbar-width:none}
 .category-tabs-scroll::-webkit-scrollbar{display:none}
-.cat-tab{display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:100px;border:1.5px solid var(--cream-dark);background:var(--white);font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:500;color:var(--text-mid);cursor:pointer;white-space:nowrap;transition:all var(--transition);flex-shrink:0}
+.cat-tab{display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:100px;border:1.5px solid var(--cream-dark);background:var(--white);font-family:'Manrope',system-ui,sans-serif;font-size:12.5px;font-weight:500;color:var(--text-mid);cursor:pointer;white-space:nowrap;transition:all var(--transition);flex-shrink:0}
 .cat-tab:hover{border-color:var(--forest-light);color:var(--forest)}
 .cat-tab.active{background:var(--forest);border-color:var(--forest);color:var(--white)}
 .results-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--cream);border-bottom:1px solid var(--cream-dark)}
@@ -47,7 +48,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--forest)
 .biz-card.active{border-color:var(--forest);box-shadow:var(--shadow-md)}
 .biz-card.active::before{background:var(--forest)}
 .card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
-.card-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--text-dark);line-height:1.2}
+.card-name{font-family:'Fraunces',Georgia,serif;font-size:16px;font-weight:700;color:var(--text-dark);line-height:1.2}
 .card-rating{display:flex;align-items:center;gap:4px;flex-shrink:0}
 .stars{display:flex;gap:1px}
 .star{font-size:11px;color:var(--gold)}
@@ -61,7 +62,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--forest)
 .card-dist{font-size:12px;font-weight:600;color:var(--terra);flex-shrink:0}
 .empty-state{text-align:center;padding:60px 20px;color:var(--text-light)}
 .empty-icon{font-size:48px;margin-bottom:12px}
-.empty-state h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--text-mid);margin-bottom:8px}
+.empty-state h3{font-family:'Fraunces',Georgia,serif;font-size:20px;color:var(--text-mid);margin-bottom:8px}
 .map-container{flex:1;position:relative}
 #map{width:100%;height:100%}
 .map-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:500;background:var(--forest);color:var(--cream);padding:10px 18px;border-radius:100px;font-size:12.5px;font-weight:500;box-shadow:var(--shadow-md);pointer-events:none;transition:opacity 0.5s;white-space:nowrap}
@@ -70,7 +71,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--forest)
 .leaflet-popup-content{margin:0 !important;width:260px !important}
 .leaflet-popup-tip-container{display:none}
 .popup-inner{padding:16px;background:var(--white)}
-.popup-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--text-dark);margin-bottom:4px}
+.popup-name{font-family:'Fraunces',Georgia,serif;font-size:16px;font-weight:700;color:var(--text-dark);margin-bottom:4px}
 .popup-cat{font-size:11px;text-transform:uppercase;letter-spacing:0.8px;color:var(--terra);font-weight:600;margin-bottom:10px}
 .popup-rating{display:flex;align-items:center;gap:6px;margin-bottom:8px}
 .popup-addr{font-size:12px;color:var(--text-mid);margin-bottom:10px;line-height:1.4}
@@ -81,11 +82,17 @@ header{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--forest)
 @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(196,98,45,0.25),0 3px 12px rgba(0,0,0,0.25)}50%{box-shadow:0 0 0 10px rgba(196,98,45,0.08),0 3px 12px rgba(0,0,0,0.25)}}
 .mobile-sort{display:none;padding:12px 16px;background:var(--white);border-bottom:1px solid var(--cream-dark)}
 @media(max-width:768px){html,body{overflow:auto}.app-layout{flex-direction:column;height:auto;padding-top:64px}.sidebar{width:100%;overflow:visible}.cards-list{max-height:65vh}.map-container{height:380px;flex:none;order:-1}.header-actions{display:none}.search-bar{max-width:none}.mobile-sort{display:flex}}
+.zf-by{font-size:12px;font-weight:600;color:var(--mint);text-decoration:none;flex-shrink:0;border:1px solid #2E352F;border-radius:100px;padding:4px 10px}
+.zf-by:hover{border-color:var(--mint)}
+.zf-note{flex-shrink:0;margin:0;padding:10px 16px;font-size:11.5px;line-height:1.45;color:var(--text-mid);border-top:1px solid var(--cream-dark);background:var(--white)}
+.zf-note a{color:var(--forest);font-weight:600}
+@media(max-width:640px){.zf-by{display:none}}
 </style>
 </head>
 <body>
 <header>
   <a class="logo" href="#"><span class="logo-main">Greenville</span><span class="logo-dot">•</span><span class="logo-sub">Guide</span></a>
+  <a class="zf-by" href="https://zenfrog.ltd/" rel="noopener">by ZenFrog</a>
   <div class="search-bar"><span class="search-icon">🔍</span><input type="text" id="searchInput" placeholder="Search businesses, restaurants, services…" autocomplete="off"></div>
   <div class="header-actions">
     <div class="sort-toggle">
@@ -119,11 +126,12 @@ header{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--forest)
       <span class="sort-label" id="sortLbl">Sorted by proximity</span>
     </div>
     <div class="cards-list" id="cardsList"></div>
+    <p class="zf-note">Ratings, hours and phone numbers may be out of date. Check with the business before you go. Made by <a href="https://zenfrog.ltd/" rel="noopener">ZenFrog LLC</a>, Upstate South Carolina. Questions or a listing to fix: <a href="mailto:info@zenfrog.ltd">info@zenfrog.ltd</a></p>
   </aside>
 
   <div class="map-container">
     <div id="map"></div>
-    <div class="map-hint" id="mapHint">📍 Drag the red pin to update your location</div>
+    <div class="map-hint" id="mapHint">📍 Drag the green pin to update your location</div>
   </div>
 </div>
 
@@ -145,15 +153,15 @@ const BIZ=[
   {id:14,name:"Texas Roadhouse",cat:"restaurants",sub:"American",addr:"1005 Woodruff Rd",lat:34.8219,lng:-82.3421,r:4.3,rc:2134,desc:"Family-friendly steakhouse with fall-off-the-bone ribs, hand-cut steaks, and scratch-made sides.",ph:"(864) 297-0999",hrs:"Mon–Thu 4–11pm, Fri–Sun 11am–11pm"},
   {id:15,name:"Chicora Alley",cat:"restaurants",sub:"American Casual",addr:"107 S Main St",lat:34.8430,lng:-82.3989,r:4.3,rc:445,desc:"Tucked into a charming downtown alley, offering casual American bites, fresh salads, and cocktails.",ph:"(864) 232-7760",hrs:"Mon–Sat 11am–10pm"},
   {id:16,name:"Iron Tribe Fitness",cat:"fitness",sub:"CrossFit & HIIT",addr:"701 S Main St",lat:34.8370,lng:-82.3983,r:4.8,rc:312,desc:"High-energy group fitness studio with certified coaches offering CrossFit-inspired workouts for all levels.",ph:"(864) 520-5200",hrs:"Mon–Fri 5am–8pm"},
-  {id:17,name:"Planet Fitness — Woodruff",cat:"fitness",sub:"Gym",addr:"1431 Woodruff Rd",lat:34.8226,lng:-82.3308,r:4.1,rc:876,desc:"Judgment-free zone gym with cardio equipment, strength machines, tanning, and a black card spa.",ph:"(864) 627-3660",hrs:"Open 24/7"},
+  {id:17,name:"Planet Fitness, Woodruff",cat:"fitness",sub:"Gym",addr:"1431 Woodruff Rd",lat:34.8226,lng:-82.3308,r:4.1,rc:876,desc:"Judgment-free zone gym with cardio equipment, strength machines, tanning, and a black card spa.",ph:"(864) 627-3660",hrs:"Open 24/7"},
   {id:18,name:"The Yoga Studio Greenville",cat:"fitness",sub:"Yoga",addr:"135 S Main St",lat:34.8420,lng:-82.3988,r:4.7,rc:234,desc:"Welcoming downtown yoga studio offering Hatha, Vinyasa, Yin, and restorative classes for all levels.",ph:"(864) 232-9642",hrs:"Daily 6am–8pm"},
-  {id:19,name:"YMCA — Downtown",cat:"fitness",sub:"Community Gym",addr:"200 E Washington St",lat:34.8495,lng:-82.3978,r:4.4,rc:543,desc:"Full-service YMCA with indoor pool, weight room, group fitness classes, and youth programming.",ph:"(864) 232-9622",hrs:"Mon–Fri 5:30am–10pm"},
+  {id:19,name:"YMCA, Downtown",cat:"fitness",sub:"Community Gym",addr:"200 E Washington St",lat:34.8495,lng:-82.3978,r:4.4,rc:543,desc:"Full-service YMCA with indoor pool, weight room, group fitness classes, and youth programming.",ph:"(864) 232-9622",hrs:"Mon–Fri 5:30am–10pm"},
   {id:20,name:"Orangetheory Fitness",cat:"fitness",sub:"Interval Training",addr:"610 Haywood Rd",lat:34.8348,lng:-82.3691,r:4.6,rc:421,desc:"Science-backed heart rate interval training studio with rowing, treadmills, and strength zones.",ph:"(864) 214-7778",hrs:"Daily 5am–8pm"},
   {id:21,name:"Anytime Fitness",cat:"fitness",sub:"Gym",addr:"831 S Pleasantburg Dr",lat:34.8305,lng:-82.3891,r:4.3,rc:298,desc:"Convenient 24/7 access gym with cardio, free weights, private showers, and personal training.",ph:"(864) 672-1180",hrs:"Open 24/7"},
   {id:22,name:"CorePower Yoga",cat:"fitness",sub:"Yoga",addr:"202 E Camperdown Way",lat:34.8462,lng:-82.3980,r:4.5,rc:178,desc:"Premium yoga studio offering hot yoga, sculpt, and meditation classes in a modern environment.",ph:"(864) 252-3090",hrs:"Daily 6am–9pm"},
   {id:23,name:"Falls Park on the Reedy",cat:"recreation",sub:"City Park",addr:"601 S Main St",lat:34.8398,lng:-82.4000,r:4.9,rc:4231,desc:"Iconic 32-acre park featuring the stunning Liberty Bridge suspension footbridge and Reedy River Falls.",ph:"(864) 467-4355",hrs:"Daily 6am–11pm"},
   {id:24,name:"Swamp Rabbit Trail",cat:"recreation",sub:"Greenway Trail",addr:"Linky Stone Park",lat:34.8601,lng:-82.4220,r:4.8,rc:3102,desc:"22-mile paved multi-use trail connecting Greenville to Travelers Rest through beautiful scenery.",ph:"(864) 467-4355",hrs:"Daily, sunrise–sunset"},
-  {id:25,name:"Fluor Field",cat:"recreation",sub:"Baseball Stadium",addr:"945 S Main St",lat:34.8354,lng:-82.3994,r:4.7,rc:1876,desc:"Minor league ballpark home to the Greenville Drive — a miniature Fenway Park experience!",ph:"(864) 240-4500",hrs:"Game days only"},
+  {id:25,name:"Fluor Field",cat:"recreation",sub:"Baseball Stadium",addr:"945 S Main St",lat:34.8354,lng:-82.3994,r:4.7,rc:1876,desc:"Minor league ballpark home to the Greenville Drive, built like a small Fenway Park.",ph:"(864) 240-4500",hrs:"Game days only"},
   {id:26,name:"Paris Mountain State Park",cat:"recreation",sub:"State Park & Hiking",addr:"2401 State Park Rd",lat:34.9044,lng:-82.3608,r:4.7,rc:1432,desc:"Beautiful park with miles of hiking trails, swimming lakes, and picnic areas just minutes from downtown.",ph:"(864) 244-5565",hrs:"Daily 8am–6pm"},
   {id:27,name:"Topgolf Greenville",cat:"recreation",sub:"Entertainment & Golf",addr:"135 Verdae Blvd",lat:34.8198,lng:-82.3487,r:4.5,rc:987,desc:"Multi-level golf entertainment venue with climate-controlled bays, food, drinks, and tech-powered gameplay.",ph:"(864) 603-4653",hrs:"Daily 10am–12am"},
   {id:28,name:"Children's Museum of the Upstate",cat:"recreation",sub:"Family Attraction",addr:"300 College St",lat:34.8510,lng:-82.4024,r:4.6,rc:1243,desc:"Award-winning interactive museum with hands-on exhibits, a working farm, and STEAM activities.",ph:"(864) 233-7755",hrs:"Tue–Sat 9am–5pm"},
@@ -161,11 +169,11 @@ const BIZ=[
   {id:30,name:"Roper Mountain Science Center",cat:"recreation",sub:"Science & Planetarium",addr:"402 Roper Mountain Rd",lat:34.8368,lng:-82.3198,r:4.5,rc:543,desc:"Science center with observatory, planetarium shows, nature trails, and hands-on STEM exhibits.",ph:"(864) 355-8900",hrs:"Fri 2–5pm; Starry Nights Fri 7–10pm"},
   {id:31,name:"Lake Conestee Nature Park",cat:"recreation",sub:"Nature Preserve",addr:"840 Mauldin Rd",lat:34.8178,lng:-82.3887,r:4.6,rc:765,desc:"267-acre urban nature preserve with scenic river trails, excellent birding, and wildlife viewing.",ph:"(864) 277-2004",hrs:"Daily 7am–7pm"},
   {id:32,name:"Haynsworth Sinkler Boyd P.A.",cat:"services",sub:"Legal Services",addr:"75 Beattie Place",lat:34.8492,lng:-82.4003,r:4.5,rc:87,desc:"One of South Carolina's oldest law firms, serving businesses and individuals since 1888.",ph:"(864) 240-3200",hrs:"Mon–Fri 8:30am–5:30pm"},
-  {id:33,name:"Prisma Health — Greenville",cat:"services",sub:"Medical Center",addr:"701 Grove Rd",lat:34.8277,lng:-82.3984,r:4.2,rc:1234,desc:"Major regional hospital and trauma center offering comprehensive medical care and specialized services.",ph:"(864) 455-7000",hrs:"Open 24/7"},
+  {id:33,name:"Prisma Health, Greenville",cat:"services",sub:"Medical Center",addr:"701 Grove Rd",lat:34.8277,lng:-82.3984,r:4.2,rc:1234,desc:"Major regional hospital and trauma center offering comprehensive medical care and specialized services.",ph:"(864) 455-7000",hrs:"Open 24/7"},
   {id:34,name:"Palmetto Financial Partners",cat:"services",sub:"Financial Planning",addr:"220 N Main St",lat:34.8500,lng:-82.3998,r:4.6,rc:64,desc:"Independent financial planning firm helping clients build wealth with personalized investment strategies.",ph:"(864) 233-4500",hrs:"Mon–Fri 9am–5pm"},
   {id:35,name:"Midas Auto Service",cat:"services",sub:"Automotive",addr:"1826 S Pleasantburg Dr",lat:34.8198,lng:-82.3878,r:4.1,rc:312,desc:"Full-service auto repair shop offering brakes, oil changes, tires, exhaust, and fleet maintenance.",ph:"(864) 271-1175",hrs:"Mon–Fri 8am–6pm"},
   {id:36,name:"Sullivan's Pest Solutions",cat:"services",sub:"Home Services",addr:"3200 Augusta St",lat:34.8135,lng:-82.3921,r:4.7,rc:412,desc:"Local pest control company providing residential extermination, termite treatment, and wildlife removal.",ph:"(864) 801-0950",hrs:"Mon–Fri 8am–5pm"},
-  {id:37,name:"H&R Block — Downtown",cat:"services",sub:"Tax Services",addr:"100 N Main St",lat:34.8489,lng:-82.3999,r:4.2,rc:156,desc:"Full-service tax preparation office with year-round support and financial services.",ph:"(864) 232-1730",hrs:"Mon–Fri 9am–6pm"},
+  {id:37,name:"H&R Block, Downtown",cat:"services",sub:"Tax Services",addr:"100 N Main St",lat:34.8489,lng:-82.3999,r:4.2,rc:156,desc:"Full-service tax preparation office with year-round support and financial services.",ph:"(864) 232-1730",hrs:"Mon–Fri 9am–6pm"},
   {id:38,name:"Upstate Veterinary Specialists",cat:"services",sub:"Veterinary",addr:"10 Radcliffe St",lat:34.8540,lng:-82.4055,r:4.8,rc:287,desc:"Compassionate veterinary specialty practice offering surgery, oncology, and 24/7 emergency care.",ph:"(864) 233-8711",hrs:"Open 24/7"},
   {id:39,name:"Haywood Mall",cat:"shopping",sub:"Shopping Mall",addr:"700 Haywood Rd",lat:34.8358,lng:-82.3712,r:4.2,rc:3456,desc:"The Upstate's premier regional mall with 175+ stores including Dillard's, Macy's, and specialty boutiques.",ph:"(864) 288-0511",hrs:"Mon–Sat 10am–9pm"},
   {id:40,name:"The Shops at Greenridge",cat:"shopping",sub:"Shopping Center",addr:"1125 Woodruff Rd",lat:34.8221,lng:-82.3347,r:4.3,rc:876,desc:"Upscale open-air shopping complex featuring national retailers, boutiques, and local specialty stores.",ph:"(864) 297-5534",hrs:"Mon–Sat 10am–9pm"},
@@ -233,7 +241,7 @@ function initMap(){
   userMarker=L.marker([uLat,uLng],{
     draggable:true,
     icon:L.divIcon({className:'',html:'<div class="user-pin"></div>',iconSize:[20,20],iconAnchor:[10,10]}),
-    zIndexOffset:1000,title:'You Are Here — drag to reposition'
+    zIndexOffset:1000,title:'You are here. Drag to move.'
   }).addTo(map);
 
   userMarker.bindPopup(`<div class="popup-inner"><div class="popup-name">📍 You Are Here</div><div class="popup-cat">Drag to update your location</div><div class="popup-addr">Distances update automatically when you move this pin.</div></div>`);
